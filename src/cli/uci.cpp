@@ -1,5 +1,6 @@
 #include "uci.hpp"
 
+#include "params.hpp"
 #include "perft.hpp"
 
 #include <ios>
@@ -148,7 +149,9 @@ void UCI::parse_option(std::istringstream &is) {
   while (is >> token) value += (value.empty() ? "" : " ") + token;
 
 #ifdef TUNE
-  TunableRegistry::instance().set(name, std::stoi(value));
+  TunableRegistry& reg = TunableRegistry::instance();
+  if (reg.contains(name))
+    reg.set(name, std::stoi(value));
 #endif
 
   if (name == "UCI_Chess960") {

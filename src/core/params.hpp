@@ -50,6 +50,15 @@ public:
     }
   }
 
+  // Checks if the registry contains the name
+  bool contains(const std::string &name) {
+    for (auto &e : entries_) {
+      if (e.name == name)
+        return true;
+    }
+    return false;
+  }
+
   // Sets the tunable value based on name
   bool set(const std::string &name, int value) {
     for (auto &e : entries_) {
